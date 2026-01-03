@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>useCallback Example</title>
+
+  <!-- React & ReactDOM CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useCallback } = React;
+
+    function EventBooking() {
+      const handleBook = useCallback(() => {
+        console.log("Event booked");
+      }, []);
+
+      return <BookButton onBook={handleBook} />;
+    }
+
+    function BookButton({ onBook }) {
+      console.log("BookButton rendered");
+      return <button onClick={onBook}>Book Event</button>;
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<EventBooking />);
+  </script>
+</body>
+</html>
